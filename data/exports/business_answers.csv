@@ -1,0 +1,13 @@
+question_number,business_definition,actual_result,sql_reference,validation_status
+1,Total delivered orders after cleaning across all 16 weeks,[{'total_delivered_orders': 316981}],sql/business_questions.sql#Q1,MATCHES_PYTHON
+2,"Net GMV (GMV minus refunds) by city since launch (2026-09-28 00:00 IST), ranked","[{'city': 'Bengaluru', 'net_gmv': 32123771.74}, {'city': 'Mumbai', 'net_gmv': 29164027.49}, {'city': 'Gurugram', 'net_gmv': 17017372.66}, {'city': 'Hyderabad', 'net_gmv': 16815852.52}]",sql/business_questions.sql#Q2,MATCHES_PYTHON
+3,Share of delivered orders since launch placed between 00:00 and 04:00 IST (%),[{'night_order_share_pct': 16.89}],sql/business_questions.sql#Q3,MATCHES_PYTHON
+4,Average GMV of Night (00-04 IST) and Day (04-24 IST) delivered orders since launch,"[{'shift': 'Night (00-04 IST)', 'avg_gmv': 475.08}, {'shift': 'Day (04-24 IST)', 'avg_gmv': 575.3}]",sql/business_questions.sql#Q4,MATCHES_PYTHON
+5,On-time % (delivered_minutes <= promised_minutes) for Night and Day since launch,"[{'shift': 'Night (00-04 IST)', 'on_time_pct': 80.31}, {'shift': 'Day (04-24 IST)', 'on_time_pct': 66.58}]",sql/business_questions.sql#Q5,MATCHES_PYTHON
+6,Contribution margin per order for Night and Day since launch (including zero-order store-nights),"[{'shift': 'Night (00-04 IST)', 'orders': 29343, 'cm_per_order': -24.36}, {'shift': 'Day (04-24 IST)', 'orders': 144383, 'cm_per_order': 94.88}]",sql/business_questions.sql#Q6,MATCHES_PYTHON
+7,City with the most negative contribution margin per night order since launch,"[{'city': 'Hyderabad', 'cm_per_night_order': -54.67}, {'city': 'Gurugram', 'cm_per_night_order': -53.49}, {'city': 'Mumbai', 'cm_per_night_order': -12.34}, {'city': 'Bengaluru', 'cm_per_night_order': -4.69}]",sql/business_questions.sql#Q7,MATCHES_PYTHON
+8,Night repeat rate (% of night customers since launch with >= 2 night orders),[{'night_repeat_rate_pct': 85.72}],sql/business_questions.sql#Q8,MATCHES_PYTHON
+9,Refund rate (refunded GMV / GMV %) for Night and Day since launch,"[{'shift': 'Night (00-04 IST)', 'refund_rate_pct': 2.72}, {'shift': 'Day (04-24 IST)', 'refund_rate_pct': 1.81}]",sql/business_questions.sql#Q9,MATCHES_PYTHON
+10,Number of duplicate order rows removed (exact + cross-system),[{'duplicate_rows_removed': 3702}],sql/business_questions.sql#Q10,MATCHES_PYTHON
+11,Number of raw rows with timestamps stamped in UTC,[{'utc_raw_rows': 102224}],sql/business_questions.sql#Q11,MATCHES_PYTHON
+12,Night orders per assigned user for free_delivery vs control since launch and % lift,"[{'free_delivery_per_user': 0.7467, 'control_per_user': 0.6501, 'lift_pct': 14.85}]",sql/business_questions.sql#Q12,MATCHES_PYTHON

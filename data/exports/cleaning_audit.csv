@@ -1,0 +1,8 @@
+issue_name,affected_rows,original_values,cleaning_rule,rows_removed,rows_corrected,before_count,after_count
+Exact duplicate rows,1133,Identical full rows across all 15 columns,Drop exact duplicates keeping first occurrence,1133,0,340249,339116
+Inconsistent city spellings,102281,"bengaluru, Bangalore, BLR, mumbai, Bombay, gurugram, Gurgaon, hyderabad, Hyd",Map 13 raw spellings to 4 canonical cities while preserving city_raw,0,102281,339116,339116
+Mixed UTC and IST timestamps,102224,legacy_pos timestamps in UTC (...Z); app timestamps in naive IST,Convert UTC timestamps to Asia/Kolkata (+05:30) and normalize all to naive IST,0,102044,339116,339116
+Cross-system duplicate order_id,2569,Same order_id logged by both app (IST) and legacy_pos (UTC),Deduplicate on order_id after IST & city normalization (keep app record),2569,0,339116,336547
+Test orders (is_test=True),900,is_test == True,Exclude verified internal test orders from business analysis,900,0,336547,335647
+Cancelled orders excluded from delivered,8661,status == CANCELLED (delivered_minutes is NaN),Move to clean_cancelled_orders; exclude from delivered orders,8661,0,335647,326986
+Refund rows reconciled to delivered orders,10005,"status == REFUNDED, negative gmv, order_id suffixed with -R","Strip -R suffix, aggregate refund_gmv, join to delivered orders without double-counting",10005,10005,326986,316981
